@@ -11,13 +11,19 @@ export const metadata: Metadata = {
   description: "Your personal note-taking application",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+interface RootLayoutProps {
+  children: ReactNode;
+  modal: ReactNode;
+}
+
+export default function RootLayout({ children, modal }: RootLayoutProps) {
   return (
     <html lang="en">
       <body>
         <TanStackProvider>
           <Header />
           <main>{children}</main>
+          {modal}
           <Footer />
         </TanStackProvider>
       </body>
